@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-white antialiased;
+  background-image: radial-gradient(1200px 600px at 50% -10%, rgba(255, 92, 138, 0.18), transparent 60%),
+    radial-gradient(900px 500px at 85% 10%, rgba(120, 92, 255, 0.12), transparent 60%);
+}
+
+::selection {
+  background: rgba(255, 92, 138, 0.35);
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2e;
+  border-radius: 9999px;
+}
