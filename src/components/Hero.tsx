@@ -1,7 +1,7 @@
 import { Heart } from 'lucide-react'
 import PromptBox from './PromptBox'
 
-export default function Hero() {
+export default function Hero({ onSubmit }: { onSubmit: (prompt: string) => void }) {
   return (
     <section className="relative flex min-h-screen flex-col items-center justify-center px-5 pt-28 pb-20 text-center">
       {/* glow */}
@@ -32,7 +32,7 @@ export default function Hero() {
       </p>
 
       <div className="mt-10 w-full animate-fade-up">
-        <PromptBox />
+        <PromptBox onSubmit={onSubmit} />
       </div>
     </section>
   )

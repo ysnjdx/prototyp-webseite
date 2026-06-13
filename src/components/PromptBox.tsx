@@ -3,13 +3,18 @@ import { useState } from 'react'
 
 const suggestions = [
   'Eine Landingpage für mein Startup',
-  'Ein Dashboard mit Charts',
-  'Ein persönliches Portfolio',
-  'Ein Kanban-Board',
+  'Ein Taschenrechner',
+  'Eine Todo-Liste',
+  'Ein Memory-Spiel',
 ]
 
-export default function PromptBox() {
+export default function PromptBox({ onSubmit }: { onSubmit: (prompt: string) => void }) {
   const [value, setValue] = useState('')
+
+  const submit = () => {
+    const trimmed = value.trim()
+    if (trimmed) onSubmit(trimmed)
+  }
 
   return (
     <div className="mx-auto w-full max-w-2xl">
@@ -18,6 +23,12 @@ export default function PromptBox() {
           <textarea
             value={value}
             onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault()
+                submit()
+              }
+            }}
             rows={3}
             placeholder="Bitte Lovable, eine App zu erstellen, die …"
             className="w-full resize-none bg-transparent px-5 pt-5 text-base text-white placeholder:text-white/40 focus:outline-none"
@@ -33,6 +44,7 @@ export default function PromptBox() {
               </button>
             </div>
             <button
+              onClick={submit}
               className="grid h-9 w-9 place-items-center rounded-full bg-white text-black transition-transform hover:scale-110 disabled:opacity-40"
               disabled={!value.trim()}
               aria-label="Senden"
@@ -50,7 +62,7 @@ export default function PromptBox() {
         {suggestions.map((s) => (
           <button
             key={s}
-            onClick={() => setValue(s)}
+            onClick={() => onSubmit(s)}
             className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-white/70 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-white"
           >
             {s}
